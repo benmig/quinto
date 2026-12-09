@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QUINTO</title>
+  <meta name="theme-color" content="#12303a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="QUINTO">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">QUINTO</div>
+    <nav>
+      <button class="tab on" data-v="play">Jouer</button>
+      <button class="tab" data-v="create">Création</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-play">
+      <div id="menu">
+        <h1>QUINTO</h1>
+        <p>Combien de joueurs ? <small>(vous jouez le Joueur 1, les autres sont des bots)</small></p>
+        <div id="choices" role="group" aria-label="Nombre de joueurs">
+          <button class="choice" data-n="2" aria-pressed="true">2</button>
+          <button class="choice" data-n="3" aria-pressed="false">3</button>
+          <button class="choice" data-n="4" aria-pressed="false">4</button>
+          <button class="choice" data-n="5" aria-pressed="false">5</button>
+          <button class="choice" data-n="6" aria-pressed="false">6</button>
+        </div>
+        <button id="start" class="gold">Commencer la partie</button>
+      </div>
+
+      <div id="table" hidden>
+        <div id="opps"></div>
+        <div id="center"></div>
+        <div id="zoom" hidden></div>
+        <div id="me">
+          <div id="hand"></div>
+        </div>
+        <aside id="side">
+          <div id="status"></div>
+          <div id="buttons">
+            <button id="b-play" class="gold">Jouer la carte</button>
+            <button id="b-end">Terminer le tour</button>
+            <button id="b-new" class="gold" hidden>Nouvelle partie</button>
+            <button id="b-log" class="mobile-only">Journal</button>
+          </div>
+          <div id="log"></div>
+          <button id="b-quit" class="ghost">Quitter la partie</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-create" hidden>
+      <div class="cr-list">
+        <div class="cr-head"><b id="cr-total"></b><button id="cr-add" class="gold">+ Nouvelle carte</button></div>
+        <div id="cr-rows"></div>
+      </div>
+      <div class="cr-form">
+        <label>Nom<input id="f-name" maxlength="40"></label>
+        <div class="two">
+          <label>Catégorie
+            <select id="f-cat"><option>COLLECTION</option><option>ACTION</option></select>
+          </label>
+          <label>Quantité<input id="f-qty" type="number" min="0" max="99"></label>
+        </div>
+        <label>Effet dans le jeu<select id="f-eff"></select></label>
+        <label>Illustration (emoji)<input id="f-icon" maxlength="4"></label>
+        <label>Règle<textarea id="f-rule" rows="5" maxlength="300"></textarea></label>
+        <div class="row">
+          <button id="cr-save" class="gold">Enregistrer</button>
+          <button id="cr-del">Supprimer</button>
+          <button id="cr-reset" class="ghost">Rétablir les cartes d'origine</button>
+        </div>
+        <p id="cr-msg"></p>
+      </div>
+      <div class="cr-prev"><div id="preview"></div></div>
+    </section>
+  </main>
+
+  <div id="modal" hidden>
+    <div class="box">
+      <h2 id="m-title"></h2>
+      <div id="m-opts"></div>
+      <button id="m-ok" class="gold" hidden>OK</button>
+    </div>
+  </div>
+
+  <script src="cards-data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
